@@ -145,6 +145,14 @@ See [docs/phases.md](docs/phases.md) for the full plan.
 - [ ] Phase 4 — Sheet music output (VexFlow / MusicXML export)
 - [ ] Phase 5 — Source separation (Demucs), tempo detection, MIDI export
 
+## Feedback & Requests
+
+Have a feature request, bug report, or suggestion? Reach out:
+
+- **Website:** [inte.team](https://inte.team) — use the contact form
+- **Email:** support@inte.team
+- **GitHub:** Open an issue on this repo
+
 ## License
 
 MIT

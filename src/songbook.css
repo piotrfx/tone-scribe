@@ -476,6 +476,136 @@ input[type="range"]::-moz-range-thumb {
   letter-spacing: 0.05em;
 }
 
+/* ── Out-of-key chord flag ── */
+
+.chart-chord.out-of-key {
+  border-left: 2px solid var(--sharp-color);
+}
+
+.chart-chord.out-of-key span:first-child {
+  color: var(--sharp-color);
+  opacity: 0.8;
+}
+
+.chord-suggestion {
+  display: block;
+  font-size: 9px;
+  font-weight: 400;
+  color: var(--flat-color);
+  margin-top: 1px;
+  letter-spacing: 0.03em;
+  opacity: 0.7;
+}
+
+/* ── Suggestions Panel ── */
+
+.suggestions {
+  margin-bottom: 28px;
+  padding: 16px 20px;
+  background: rgba(249, 115, 22, 0.04);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  border-radius: 10px;
+}
+
+.suggestions h3 {
+  font-family: 'Libre Bodoni', serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sharp-color);
+  margin-bottom: 6px;
+}
+
+.suggestions-intro {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggestion-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sug-from {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sharp-color);
+  min-width: 60px;
+}
+
+.sug-arrow {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.sug-to {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green-400);
+  min-width: 60px;
+}
+
+.sug-reason {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── Key Info / Diatonic ── */
+
+.key-info {
+  margin-bottom: 28px;
+}
+
+.key-info h3 {
+  font-family: 'Libre Bodoni', serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.key-info-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  opacity: 0.7;
+}
+
+.diatonic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.diatonic-chip {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  padding: 6px 14px;
+}
+
+.diatonic-chip.used {
+  color: var(--green-400);
+  border-color: var(--green-500);
+  background: rgba(34, 197, 94, 0.06);
+}
+
 /* ── Chords Used ── */
 
 .chords-used {
@@ -506,6 +636,13 @@ input[type="range"]::-moz-range-thumb {
   border: 1px solid var(--amber-700);
   border-radius: 8px;
   padding: 8px 16px;
+}
+
+.used-chip.out-of-key {
+  color: var(--sharp-color);
+  border-color: rgba(249, 115, 22, 0.4);
+  background: rgba(249, 115, 22, 0.06);
+  position: relative;
 }
 
 /* ── New Button ── */

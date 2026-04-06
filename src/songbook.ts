@@ -52,6 +52,9 @@ const seekTrack = $('seek-track');
 const seekFill = $('seek-fill');
 
 const chordChart = $('chord-chart');
+const suggestionsPanel = $('suggestions-panel');
+const suggestionsList = $('suggestions-list');
+const diatonicList = $('diatonic-list');
 const chordsUsedList = $('chords-used-list');
 const btnNew = $('btn-new');
 
@@ -139,6 +142,8 @@ function showResults() {
 
   renderHeader();
   renderChart();
+  renderSuggestions();
+  renderDiatonic();
   renderChordsUsed();
 
   timeTotal.textContent = formatTime(rawResult!.duration);
@@ -182,12 +187,21 @@ function renderChart() {
     for (const seg of line.chords) {
       const chordEl = document.createElement('div');
       chordEl.className = 'chart-chord';
+      if (seg.outOfKey) chordEl.classList.add('out-of-key');
       chordEl.dataset.start = String(seg.startTime);
       chordEl.dataset.end = String(seg.endTime);
 
       const nameSpan = document.createElement('span');
       nameSpan.textContent = seg.chord;
       chordEl.appendChild(nameSpan);
+
+      // Show suggestion as a small hint below the chord
+      if (seg.suggestion) {
+        const sugSpan = document.createElement('span');
+        sugSpan.className = 'chord-suggestion';
+        sugSpan.textContent = `\u2192 ${seg.suggestion}?`;
+        chordEl.appendChild(sugSpan);
+      }
 
       const durSpan = document.createElement('span');
       durSpan.className = 'chord-dur';
@@ -218,6 +232,61 @@ function renderChart() {
   }
 }
 
+function renderSuggestions() {
+  if (!humanized) return;
+
+  if (humanized.suggestions.length === 0) {
+    suggestionsPanel.classList.add('hidden');
+    return;
+  }
+
+  suggestionsPanel.classList.remove('hidden');
+  suggestionsList.innerHTML = '';
+
+  for (const sug of humanized.suggestions) {
+    const row = document.createElement('div');
+    row.className = 'suggestion-row';
+
+    const from = document.createElement('span');
+    from.className = 'sug-from';
+    from.textContent = sug.chord;
+
+    const arrow = document.createElement('span');
+    arrow.className = 'sug-arrow';
+    arrow.textContent = '\u2192';
+
+    const to = document.createElement('span');
+    to.className = 'sug-to';
+    to.textContent = sug.suggestion;
+
+    const reason = document.createElement('span');
+    reason.className = 'sug-reason';
+    reason.textContent = sug.reason;
+
+    row.appendChild(from);
+    row.appendChild(arrow);
+    row.appendChild(to);
+    row.appendChild(reason);
+    suggestionsList.appendChild(row);
+  }
+}
+
+function renderDiatonic() {
+  if (!humanized) return;
+  diatonicList.innerHTML = '';
+
+  for (const chord of humanized.key.diatonicChords) {
+    const chip = document.createElement('span');
+    chip.className = 'diatonic-chip';
+    // Highlight if this chord is actually used in the song
+    if (humanized.uniqueChords.includes(chord)) {
+      chip.classList.add('used');
+    }
+    chip.textContent = chord;
+    diatonicList.appendChild(chip);
+  }
+}
+
 function renderChordsUsed() {
   if (!humanized) return;
   chordsUsedList.innerHTML = '';
@@ -225,9 +294,21 @@ function renderChordsUsed() {
   for (const chord of humanized.uniqueChords) {
     const chip = document.createElement('span');
     chip.className = 'used-chip';
+    // Flag out-of-key chords
+    if (!humanized.key.diatonicChords.includes(chord)) {
+      chip.classList.add('out-of-key');
+    }
     chip.textContent = chord;
     chordsUsedList.appendChild(chip);
   }
+}
+
+function renderAll() {
+  renderHeader();
+  renderChart();
+  renderSuggestions();
+  renderDiatonic();
+  renderChordsUsed();
 }
 
 // ── Controls ──
@@ -236,16 +317,14 @@ durationSlider.addEventListener('input', () => {
   minDurationMs = parseInt(durationSlider.value);
   durationValue.textContent = `${minDurationMs}ms`;
   reprocess();
-  renderHeader();
-  renderChart();
-  renderChordsUsed();
+  renderAll();
 });
 
 perlineSlider.addEventListener('input', () => {
   chordsPerLine = parseInt(perlineSlider.value);
   perlineValue.textContent = String(chordsPerLine);
   reprocess();
-  renderChart();
+  renderAll();
 });
 
 btnFull.addEventListener('click', () => {
@@ -253,9 +332,7 @@ btnFull.addEventListener('click', () => {
   btnFull.classList.add('active');
   btnSimple.classList.remove('active');
   reprocess();
-  renderHeader();
-  renderChart();
-  renderChordsUsed();
+  renderAll();
 });
 
 btnSimple.addEventListener('click', () => {
@@ -263,9 +340,7 @@ btnSimple.addEventListener('click', () => {
   btnSimple.classList.add('active');
   btnFull.classList.remove('active');
   reprocess();
-  renderHeader();
-  renderChart();
-  renderChordsUsed();
+  renderAll();
 });
 
 // ── Playback ──
