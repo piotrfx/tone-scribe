@@ -1,0 +1,7 @@
+services:
+  tone-scribe:
+    build: .
+    container_name: tone-scribe
+    ports:
+      - "3900:80"
+    restart: unless-stopped

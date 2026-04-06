@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tone Scribe</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♪</text></svg>" />
+</head>
+<body>
+  <div id="app">
+
+    <header class="header">
+      <div class="header-top">
+        <h1>Tone Scribe</h1>
+        <nav class="nav-top-links">
+          <a href="/analyze.html">Analyze</a>
+          <a href="/songbook.html">Songbook</a>
+        </nav>
+      </div>
+      <nav class="mode-tabs">
+        <button class="mode-tab active" id="tab-note">Note</button>
+        <button class="mode-tab" id="tab-chord">Chord</button>
+      </nav>
+    </header>
+
+    <!-- ── Note View ── -->
+    <div id="view-note">
+      <section class="note-display">
+        <div class="note-name" id="note-name">—</div>
+        <span class="note-octave" id="note-octave"></span>
+      </section>
+
+      <section class="cents-gauge">
+        <div class="cents-track">
+          <div class="cents-center-mark"></div>
+          <div class="cents-needle" id="cents-needle"></div>
+        </div>
+        <div class="cents-labels">
+          <span class="cents-label flat">&#9837; flat</span>
+          <span class="cents-label sharp">sharp &#9839;</span>
+        </div>
+      </section>
+
+      <section class="readout">
+        <div class="readout-item">
+          <span class="readout-value" id="freq-value">—</span>
+          <div class="readout-label">Hz</div>
+        </div>
+        <div class="readout-item">
+          <span class="readout-value" id="cents-value">—</span>
+          <div class="readout-label">Cents</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── Chord View ── -->
+    <div id="view-chord" class="hidden">
+      <section class="chord-display">
+        <div class="chord-hero">
+          <span class="chord-name" id="chord-name">—</span>
+          <span class="chord-type" id="chord-type"></span>
+        </div>
+        <div class="chord-notes" id="chord-notes"></div>
+      </section>
+
+      <section class="chroma-display">
+        <div class="chroma-bars">
+          <div class="chroma-bin"><div class="chroma-bar" data-note="C"></div><span>C</span></div>
+          <div class="chroma-bin"><div class="chroma-bar" data-note="C#"></div><span>C#</span></div>
+          <div class="chroma-bin"><div class="chroma-bar" data-note="D"></div><span>D</span></div>
+          <div class="chroma-bin"><div class="chroma-bar" data-note="D#"></div><span>D#</span></div>
+          <div class="chroma-bin"><div class="chroma-bar" data-note="E"></div><span>E</span></div>
+          <div class="chroma-bin"><div class="chroma-bar" data-note="F"></div><span>F</span></div>
+          <div class="chroma-bin"><div class="chroma-bar" data-note="F#"></div><span>F#</span></div>
+          <div class="chroma-bin"><div class="chroma-bar" data-note="G"></div><span>G</span></div>
+          <div class="chroma-bin"><div class="chroma-bar" data-note="G#"></div><span>G#</span></div>
+          <div class="chroma-bin"><div class="chroma-bar" data-note="A"></div><span>A</span></div>
+          <div class="chroma-bin"><div class="chroma-bar" data-note="A#"></div><span>A#</span></div>
+          <div class="chroma-bin"><div class="chroma-bar" data-note="B"></div><span>B</span></div>
+        </div>
+        <div class="chord-confidence-row">
+          <span class="conf-label">Confidence</span>
+          <div class="conf-track">
+            <div class="conf-fill" id="chord-conf-fill"></div>
+          </div>
+          <span class="conf-value" id="chord-confidence"></span>
+        </div>
+      </section>
+
+      <section class="chord-history-section">
+        <div class="history-label">History</div>
+        <div class="chord-history" id="chord-history"></div>
+      </section>
+    </div>
+
+    <!-- ── Shared: volume + button ── -->
+    <div class="volume-meter">
+      <div class="volume-fill" id="volume-fill"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-listen" id="btn-listen">Listen</button>
+    </div>
+
+    <p class="idle-hint" id="idle-hint">Tap to start listening</p>
+    <p class="error-message" id="error-message"></p>
+
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
